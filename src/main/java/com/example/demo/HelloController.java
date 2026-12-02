@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -55,6 +56,11 @@ public class HelloController {
     @GetMapping("/hello/db/{id}")
     public Result<String> hellodb(@PathVariable("id") Long  id){
        return Result.ok(helloLogMapper.findmessageById(id));
+    }
+
+    @GetMapping("/book/{id}/logs")
+    public Result<List<Map<String,Object>>> bookLogs(@PathVariable("id") Long  id){
+       return Result.ok(helloLogMapper.findLogByBookId(id));
     }
 
     @PostMapping ("/echo")
