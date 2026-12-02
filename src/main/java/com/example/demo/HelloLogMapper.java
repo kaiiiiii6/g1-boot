@@ -1,5 +1,6 @@
 package com.example.demo;
 
+import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
@@ -18,5 +19,8 @@ public interface HelloLogMapper {
             where b.id=#{bookId}
 """)
     List<Map<String,Object>> findLogByBookId(@Param("bookId") Long bookId);
+
+    @Insert("insert into hello_log(message,book_id) values(#{message},#{bookId})")
+    int insertOne(@Param("message") String message,@Param("bookId") Long bookId);
 }
 

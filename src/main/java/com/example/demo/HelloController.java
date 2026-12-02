@@ -15,16 +15,18 @@ public class HelloController {
     private final HelloService service;
     private final OrderService orderService;
     private final Greeting greeting;
+    private final BookService bookService;
     private final HelloLogMapper helloLogMapper;
 
 
-   @Autowired
+    @Autowired
     public HelloController(HelloService service,
                            OrderService orderService,
-                           @Qualifier("EnGreeting")Greeting greeting,HelloLogMapper helloLogMapper) {
+                           @Qualifier("EnGreeting")Greeting greeting, BookService bookService, HelloLogMapper helloLogMapper) {
         this.service = service;
         this.orderService = orderService;
         this.greeting = greeting;
+        this.bookService = bookService;
         this.helloLogMapper = helloLogMapper;
     }
 
@@ -55,12 +57,18 @@ public class HelloController {
 
     @GetMapping("/hello/db/{id}")
     public Result<String> hellodb(@PathVariable("id") Long  id){
-       return Result.ok(helloLogMapper.findmessageById(id));
+       return Result.ok(bookService.messageById(id));
     }
 
     @GetMapping("/book/{id}/logs")
     public Result<List<Map<String,Object>>> bookLogs(@PathVariable("id") Long  id){
-       return Result.ok(helloLogMapper.findLogByBookId(id));
+       return Result.ok(bookService.logsOfBook(id));
+    }
+
+    @GetMapping("/book/log")
+    public Result<String> insertLog(@RequestParam(value = "boom",required = false) boolean boom){
+       bookService.insertThenMaybeThrow(boom);
+       return Result.ok("done");
     }
 
     @PostMapping ("/echo")
