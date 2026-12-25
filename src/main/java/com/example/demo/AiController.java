@@ -14,9 +14,11 @@ import javax.print.attribute.standard.Media;
 public class AiController {
 
     private final ChatClient chatClient;
+    private final DemoTools demoTools;
 
     public AiController(ChatClient.Builder builder) {
         this.chatClient = builder.build();
+        this.demoTools =new DemoTools();
     }
 
     @GetMapping("/ai/ping")
@@ -44,6 +46,16 @@ public class AiController {
                 .entity(BookInfo.class);
 
         return Result.ok(info);
+    }
+
+    @GetMapping("ai/tool")
+    public Result<String> tool(@RequestParam(defaultValue = "现在几点了") String p){
+        String answer = chatClient.prompt()
+                .user(p)
+                .tools(demoTools)
+                .call()
+                .content();
+        return Result.ok(answer);
     }
 
 }
