@@ -52,4 +52,12 @@ public class GlobalExceptionHandler {
     public Result<Void> onUnauthorized(UnauthorizedException e){
         return Result.fail(401,e.getMessage());
     }
+
+    @ExceptionHandler(com.openai.errors.RateLimitException.class)
+    @ResponseStatus(HttpStatus.TOO_MANY_REQUESTS)
+    public Result<Void> onRateLimit(com.openai.errors.RateLimitException e){
+        log.warn("模型限流",e);
+        return Result.fail(429,"模型限流，请稍后重试");
+    }
+
 }
