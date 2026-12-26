@@ -1,5 +1,6 @@
-package com.example.demo;
+package com.example.demo.controller;
 
+import com.example.demo.common.Result;
 import org.springframework.core.io.Resource;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.PromptTemplate;
@@ -25,7 +26,7 @@ public class PromptTemplateController {
     }
 
     @GetMapping("/ai/template/render")
-    public Result<String>  render(@RequestParam(defaultValue = "Spring AI 是什么") String q){
+    public Result<String> render(@RequestParam(defaultValue = "Spring AI 是什么") String q){
         String rendered=promptTemplate.render(Map.of("question", q));
         return Result.ok(rendered);
     }

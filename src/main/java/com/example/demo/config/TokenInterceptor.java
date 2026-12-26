@@ -1,5 +1,6 @@
-package com.example.demo;
+package com.example.demo.config;
 
+import com.example.demo.common.UnauthorizedException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Component;
@@ -7,7 +8,8 @@ import org.springframework.web.servlet.HandlerInterceptor;
 
 
 @Component
-public class TokenInterceptor implements HandlerInterceptor {
+public class
+TokenInterceptor implements HandlerInterceptor {
     private static final String EXCEPTED_TOKEN = "ljk-token";
 
     @Override

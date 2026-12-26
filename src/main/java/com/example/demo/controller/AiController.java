@@ -1,14 +1,15 @@
-package com.example.demo;
+package com.example.demo.controller;
 
 
+import com.example.demo.model.BookInfo;
+import com.example.demo.service.DemoTools;
+import com.example.demo.common.Result;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Flux;
-
-import javax.print.attribute.standard.Media;
 
 @RestController
 public class AiController {
