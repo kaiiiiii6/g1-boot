@@ -1,4 +1,4 @@
-package com.example.demo.controller;
+package com.example.demo.controller.demo;
 
 import com.example.demo.common.Result;
 import com.example.demo.mapper.HelloLogMapper;
@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;
 
+//教学演示接口，非业务
 @RestController
 public class HelloController {
 

@@ -6,12 +6,14 @@ import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
 
 @RestController
+@RequestMapping("/api/v1/ai")
 public class PromptTemplateController {
     private final PromptTemplate promptTemplate;
     private final ChatClient chatClient;
@@ -25,13 +27,13 @@ public class PromptTemplateController {
         this.promptTemplate=new PromptTemplate(questionResource);
     }
 
-    @GetMapping("/ai/template/render")
+    @GetMapping("/template/render")
     public Result<String> render(@RequestParam(defaultValue = "Spring AI 是什么") String q){
         String rendered=promptTemplate.render(Map.of("question", q));
         return Result.ok(rendered);
     }
 
-    @GetMapping("/ai/template")
+    @GetMapping("/template")
     public Result<String> ask(@RequestParam(defaultValue = "Spring AI 是什么") String q){
         //渲染文本并上传给chatclient
         String rendered=promptTemplate.render(Map.of("question", q));
